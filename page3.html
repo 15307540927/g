@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>心灵“易”站 - 特殊群体关怀</title>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        warm: {
+                            orange: '#F97316',
+                            pink: '#F87171',
+                            yellow: '#FBBF24',
+                            beige: '#F5F5F4',
+                            brown: '#92400E',
+                            red: '#EF4444',
+                            peach: '#FF9F43',
+                            amber: '#F59E0B',
+                            tan: '#D19669'
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .bg-science-pattern {
+                background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23F9731610' fill-opacity='1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            }
+            .nav-link {
+                @apply relative px-4 py-3 text-gray-700 hover:text-warm-orange transition;
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+            }
+            .nav-link::after {
+                @apply content-[''] absolute bottom-0 left-1/2 w-0 h-0.5 bg-warm-orange transition-all duration-300 -translate-x-1/2;
+            }
+            .nav-link:hover::after {
+                @apply w-full;
+            }
+            .touch-target {
+                @apply min-w-[44px] min-h-[44px] flex items-center justify-center;
+            }
+        }
+    </style>
+</head>
+<body class="bg-warm-beige bg-science-pattern min-h-screen">
+
+    <!-- 导航栏（完全保留原始样式） -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex flex-wrap items-center justify-between">
+            <div class="flex items-center">
+                <button onclick="window.history.back()" class="mr-4 text-warm-brown hover:text-warm-orange transition min-w-[44px] min-h-[44px] flex items-center justify-center">
+                    <i class="fa fa-arrow-left text-xl"></i>
+                </button>
+                <i class="fa fa-heart text-warm-orange text-2xl mr-2"></i>
+                <span class="text-xl font-bold text-warm-brown">心灵“易”站</span>
+            </div>
+            <nav class="hidden md:flex items-center space-x-2">
+                <a href="home.html" class="nav-link"><i class="fa fa-home mr-1"></i> 首页</a>
+                <a href="音疗所.html" class="nav-link"><i class="fa fa-music mr-1"></i> 音符疗愈所</a>
+                <a href="page1.html" class="nav-link"><i class="fa fa-book mr-1"></i> 心理科普</a>
+                <a href="page2.html" class="nav-link"><i class="fa fa-lightbulb-o mr-1"></i> AI学业疏导</a>
+                <a href="page3.html" class="nav-link text-warm-orange font-medium"><i class="fa fa-users mr-1"></i> 特殊群体关怀</a>
+                <a href="page4.html" class="nav-link"><i class="fa fa-comments mr-1"></i> 智能咨询师</a>
+                <a href="page5.html" class="nav-link"><i class="fa fa-list-alt mr-1"></i> 心理测评</a>
+            </nav>
+            <div class="flex items-center">
+                <div class="mr-4 hidden md:block">
+                    <span id="userName" class="text-warm-brown"></span>
+                </div>
+                <button id="logoutBtn" class="bg-warm-orange/10 text-warm-orange px-4 py-2 rounded-lg hover:bg-warm-orange/20 transition" style="min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fa fa-sign-out mr-1"></i> 退出
+                </button>
+                <button id="menuBtn" class="ml-4 md:hidden text-gray-700 text-xl" style="min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t border-gray-200">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-1">
+                <a href="home.html" class="px-4 py-3 text-gray-700 hover:text-warm-orange" style="min-height: 44px; display: flex; align-items: center;"><i class="fa fa-home mr-2"></i> 首页</a>
+                <a href="音疗所.html" class="px-4 py-3 text-gray-700 hover:text-warm-orange" style="min-height: 44px; display: flex; align-items: center;"><i class="fa fa-music mr-2"></i> 音符疗愈所</a>
+                <a href="page1.html" class="px-4 py-3 text-gray-700 hover:text-warm-orange" style="min-height: 44px; display: flex; align-items: center;"><i class="fa fa-book mr-2"></i> 心理科普</a>
+                <a href="page2.html" class="px-4 py-3 text-gray-700 hover:text-warm-orange" style="min-height: 44px; display: flex; align-items: center;"><i class="fa fa-lightbulb-o mr-2"></i> AI学业疏导</a>
+                <a href="page3.html" class="px-4 py-3 text-warm-orange font-medium" style="min-height: 44px; display: flex; align-items: center;"><i class="fa fa-users mr-2"></i> 特殊群体关怀</a>
+                <a href="page4.html" class="px-4 py-3 text-gray-700 hover:text-warm-orange" style="min-height: 44px; display: flex; align-items: center;"><i class="fa fa-comments mr-2"></i> 智能咨询师</a>
+                <a href="page5.html" class="px-4 py-3 text-gray-700 hover:text-warm-orange" style="min-height: 44px; display: flex; align-items: center;"><i class="fa fa-list-alt mr-2"></i> 心理测评</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner区域 -->
+    <section class="relative h-64">
+        <img src="./image/6.png" alt="AI智能学业成长助手" class="absolute inset-0 w-full h-full object-cover">
+        <div class="container mx-auto px-4 h-full flex items-center justify-center text-center relative z-10">
+            <div>
+                <h1 class="text-[clamp(1.5rem,3vw,2.2rem)] font-bold mb-3 text-warm-brown">特殊群体心理关怀</h1>
+                <p class="text-base max-w-xl mx-auto mb-4 text-gray-700">校园中的特殊群体往往面临更多的心理挑战，我们致力于为留守儿童、残障学生、贫困生、单亲家庭学生、少数民族学生等群体提供专属的心理支持与关怀服务，帮助他们建立健康的心理状态，更好地融入校园生活。</p>
+                <a href="#psychological-features" class="bg-warm-orange text-white px-5 py-2.5 rounded-lg hover:bg-warm-orange/90 transition inline-flex items-center">
+                    <i class="fa fa-heartbeat mr-2"></i> 了解更多
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 以下区域采用宽松排版：增加间距、内边距，提升阅读舒适度 -->
+    <div class="container mx-auto px-5 md:px-8 lg:px-10">
+
+        <!-- 心理特点卡片：整体下移（增加顶部间距mt-16 md:mt-24），同时保留宽松底部间距 -->
+        <div id="psychological-features" class="mt-16 md:mt-24 mb-20 md:mb-28">
+            <div class="flex items-center mb-10">
+                <i class="fa fa-heartbeat text-warm-orange text-3xl mr-3"></i>
+                <h2 class="text-2xl md:text-3xl font-bold text-warm-brown">不同群体的心理特点</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
+                <!-- 留守儿童 -->
+                <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden border-l-4 border-warm-pink">
+                    <div class="p-6 md:p-7">
+                        <div class="flex items-center mb-4">
+                            <i class="fa fa-child text-warm-pink text-2xl mr-3"></i>
+                            <h3 class="text-xl font-bold text-gray-800">留守儿童</h3>
+                        </div>
+                        <ul class="text-gray-600 space-y-2.5 text-sm md:text-base list-disc pl-5 leading-relaxed">
+                            <li>缺乏亲情陪伴，易产生孤独感、安全感缺失</li>
+                            <li>与监护人沟通不畅，情绪表达能力较弱</li>
+                            <li>对未来规划模糊，学习动力不足</li>
+                            <li>敏感多疑，人际交往中易产生防御心理</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- 残障学生 -->
+                <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden border-l-4 border-warm-orange">
+                    <div class="p-6 md:p-7">
+                        <div class="flex items-center mb-4">
+                            <i class="fa fa-wheelchair text-warm-orange text-2xl mr-3"></i>
+                            <h3 class="text-xl font-bold text-gray-800">残障学生</h3>
+                        </div>
+                        <ul class="text-gray-600 space-y-2.5 text-sm md:text-base list-disc pl-5 leading-relaxed">
+                            <li>易产生自卑心理，自我价值感偏低</li>
+                            <li>社交意愿低，害怕被歧视或异样眼光</li>
+                            <li>因身体限制产生挫败感，情绪易低落</li>
+                            <li>对学业和未来就业存在焦虑情绪</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- 贫困生 -->
+                <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden border-l-4 border-warm-yellow">
+                    <div class="p-6 md:p-7">
+                        <div class="flex items-center mb-4">
+                            <i class="fa fa-money text-warm-amber text-2xl mr-3"></i>
+                            <h3 class="text-xl font-bold text-gray-800">贫困生</h3>
+                        </div>
+                        <ul class="text-gray-600 space-y-2.5 text-sm md:text-base list-disc pl-5 leading-relaxed">
+                            <li>经济压力大，易产生敏感、自卑情绪</li>
+                            <li>担心学业费用，心理负担重</li>
+                            <li>社交中易因消费差异产生隔阂</li>
+                            <li>急于证明自己，易产生过度焦虑</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- 单亲家庭学生 -->
+                <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden border-l-4 border-warm-brown">
+                    <div class="p-6 md:p-7">
+                        <div class="flex items-center mb-4">
+                            <i class="fa fa-home text-warm-brown text-2xl mr-3"></i>
+                            <h3 class="text-xl font-bold text-gray-800">单亲家庭学生</h3>
+                        </div>
+                        <ul class="text-gray-600 space-y-2.5 text-sm md:text-base list-disc pl-5 leading-relaxed">
+                            <li>家庭支持不足，易缺乏安全感</li>
+                            <li>对亲密关系存在恐惧或过度依赖</li>
+                            <li>易出现情绪波动，易怒或抑郁</li>
+                            <li>人际交往中易产生信任危机</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关怀措施：六卡片网格，加大间距与内边距 -->
+        <div class="mb-20 md:mb-28">
+            <div class="flex items-center mb-10">
+                <i class="fa fa-hand-peace-o text-warm-orange text-3xl mr-3"></i>
+                <h2 class="text-2xl md:text-3xl font-bold text-warm-brown">我们的关怀措施</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
+                <!-- 卡片 1 -->
+                <div class="group bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 p-7 md:p-8 flex flex-col items-start">
+                    <div class="w-14 h-14 rounded-full bg-warm-orange/10 flex items-center justify-center mb-5 group-hover:bg-warm-orange/20 transition">
+                        <i class="fa fa-commenting text-warm-orange text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">一对一专属辅导</h3>
+                    <p class="text-gray-600 leading-relaxed text-base">为特殊群体学生匹配专属心理老师，定期进行一对一心理疏导，建立长期信任的支持关系。</p>
+                </div>
+                <!-- 卡片 2 -->
+                <div class="group bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 p-7 md:p-8 flex flex-col items-start">
+                    <div class="w-14 h-14 rounded-full bg-warm-pink/10 flex items-center justify-center mb-5 group-hover:bg-warm-pink/20 transition">
+                        <i class="fa fa-group text-warm-pink text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">团体心理活动</h3>
+                    <p class="text-gray-600 leading-relaxed text-base">组织主题团体辅导活动，增强群体归属感，提升社交能力，减少孤独感。</p>
+                </div>
+                <!-- 卡片 3 -->
+                <div class="group bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 p-7 md:p-8 flex flex-col items-start">
+                    <div class="w-14 h-14 rounded-full bg-warm-yellow/10 flex items-center justify-center mb-5 group-hover:bg-warm-yellow/20 transition">
+                        <i class="fa fa-bolt text-warm-yellow text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">绿色通道支持</h3>
+                    <p class="text-gray-600 leading-relaxed text-base">开通心理援助绿色通道，优先提供咨询服务，联动学校各部门提供综合支持。</p>
+                </div>
+                <!-- 卡片 4 -->
+                <div class="group bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 p-7 md:p-8 flex flex-col items-start">
+                    <div class="w-14 h-14 rounded-full bg-warm-amber/10 flex items-center justify-center mb-5 group-hover:bg-warm-amber/20 transition">
+                        <i class="fa fa-home text-warm-amber text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">家校联动关怀</h3>
+                    <p class="text-gray-600 leading-relaxed text-base">与家长/监护人定期沟通，指导家庭心理支持方法，形成家校共育的支持体系。</p>
+                </div>
+                <!-- 卡片 5 -->
+                <div class="group bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 p-7 md:p-8 flex flex-col items-start">
+                    <div class="w-14 h-14 rounded-full bg-warm-tan/10 flex items-center justify-center mb-5 group-hover:bg-warm-tan/20 transition">
+                        <i class="fa fa-book text-warm-tan text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">定制化科普内容</h3>
+                    <p class="text-gray-600 leading-relaxed text-base">针对不同群体特点制作专属心理科普材料，帮助学生了解自身心理状态，学会自我调节。</p>
+                </div>
+                <!-- 卡片 6 -->
+                <div class="group bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 p-7 md:p-8 flex flex-col items-start">
+                    <div class="w-14 h-14 rounded-full bg-warm-brown/10 flex items-center justify-center mb-5 group-hover:bg-warm-brown/20 transition">
+                        <i class="fa fa-smile-o text-warm-brown text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">校园包容氛围营造</h3>
+                    <p class="text-gray-600 leading-relaxed text-base">通过校园宣传、主题活动等方式，提升全校师生对特殊群体的理解与包容。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 即时求助方式：宽松柔和卡片布局 -->
+        <div class="relative mb-16 md:mb-20">
+            <div class="absolute inset-0 bg-gradient-to-r from-warm-orange/10 to-warm-pink/10 rounded-3xl -z-0"></div>
+            <div class="relative z-10 p-8 md:p-10 lg:p-12">
+                <div class="flex items-center mb-8">
+                    <i class="fa fa-phone-square text-warm-orange text-3xl mr-3"></i>
+                    <h2 class="text-2xl md:text-3xl font-bold text-warm-brown">即时求助方式</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all p-6 md:p-7 flex items-start space-x-5">
+                        <i class="fa fa-comments text-warm-orange text-3xl mt-1"></i>
+                        <div>
+                            <h3 class="font-bold text-gray-800 text-lg">线上咨询</h3>
+                            <p class="text-gray-600 leading-relaxed mt-2">点击导航栏「智能咨询师」，选择「特殊群体关怀」分类，7×24小时在线解答</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all p-6 md:p-7 flex items-start space-x-5">
+                        <i class="fa fa-map-marker text-warm-orange text-3xl mt-1"></i>
+                        <div>
+                            <h3 class="font-bold text-gray-800 text-lg">线下预约</h3>
+                            <p class="text-gray-600 leading-relaxed mt-2">九栋心理健康中心 · 专业咨询师面对面</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all p-6 md:p-7 flex items-start space-x-5">
+                        <i class="fa fa-bar-chart text-warm-orange text-3xl mt-1"></i>
+                        <div>
+                            <h3 class="font-bold text-gray-800 text-lg">心理测评</h3>
+                            <p class="text-gray-600 leading-relaxed mt-2">完成专属心理测评，了解自身状态，获取个性化建议</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚（保留原始样式） -->
+    <footer class="bg-warm-brown text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center justify-center md:justify-start">
+                        <i class="fa fa-heart text-warm-yellow text-2xl mr-2"></i>
+                        <span class="text-xl font-bold">心灵“易”站</span>
+                    </div>
+                    <p class="text-white/70 mt-2 text-sm">易班校园心理帮扶平台 © 2025</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-white/70 hover:text-white transition"><i class="fa fa-weixin text-xl"></i></a>
+                    <a href="#" class="text-white/70 hover:text-white transition"><i class="fa fa-phone text-xl"></i></a>
+                    <a href="#" class="text-white/70 hover:text-white transition"><i class="fa fa-envelope text-xl"></i></a>
+                </div>
+            </div>
+            <div class="mt-6 text-center text-white/50 text-sm">
+                心理援助热线：12356 | 工作时间：周一至周日 08:00-22:00
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        window.onload = function() {
+            const currentUser = localStorage.getItem('currentUser');
+            const userNameSpan = document.getElementById('userName');
+            if (userNameSpan) {
+                if (currentUser) {
+                    try {
+                        const user = JSON.parse(currentUser);
+                        userNameSpan.textContent = `欢迎，${user.name || '同学'}`;
+                    } catch(e) {
+                        userNameSpan.textContent = '欢迎访问';
+                    }
+                } else {
+                    userNameSpan.textContent = '欢迎访问';
+                }
+            }
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'index.html';
+                });
+            }
+        };
+    </script>
+</body>
+</html>
